@@ -6,7 +6,7 @@
 2. Set up your environment — see [SETUP.md](SETUP.md)
 3. Create a feature branch: `git checkout -b feat/my-change`
 4. Make your changes
-5. Run tests and linting before committing
+5. Run checks (`npm run check`) before committing
 6. Open a pull request against `main`
 
 ## Development Commands
@@ -15,13 +15,12 @@
 # Install with dev dependencies
 pip install -e ".[dev]"
 
-# Run tests
+# Run all checks (lint, format check, tests)
+ruff check .
+black --check src/ tests/
 pytest tests/
 
-# Lint
-ruff check src/
-
-# Format
+# Auto-format
 black src/ tests/
 ```
 
@@ -42,19 +41,9 @@ Example: `feat: add retry logic to LLM provider`
 
 ## Code Standards
 
-**Python**
-- Follow PEP 8; max line length 88 (Black-compatible)
-- Use type hints on all function signatures
-- No `print()` for debugging — use `logging`
-- Keep functions under 50 lines
+Formatting, import sorting, and lint checks (including PEP 8, Python 3.10+ idioms, `logging` over `print()`, and security checks) are configured in [`pyproject.toml`](pyproject.toml) and enforced by Ruff and Black.
 
-**JavaScript / TypeScript**
-- Follow ESLint / Prettier recommended config
-- Prefer TypeScript over plain JavaScript
-- Use ES modules (`import`/`export`)
-
-**All languages**
-- No hardcoded secrets or config values — use environment variables
+- Never hardcode secrets or config values — use environment variables (`.env` / `.env.example`)
 - Add tests for new functionality
 - Update docs when changing behavior
 
@@ -66,7 +55,8 @@ Example: `feat: add retry logic to LLM provider`
 
 ## Pull Request Checklist
 
+- Linting passes (`ruff check .`)
+- Formatting passes (`black --check src/ tests/`)
 - Tests pass (`pytest tests/`)
-- Linting passes (`ruff check src/`)
 - Documentation updated if behavior changed
 - PR description explains what and why

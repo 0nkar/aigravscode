@@ -10,7 +10,7 @@ authors = [
 ]
 description = "A modern, multi-stack project starter template"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -41,18 +41,21 @@ where = ["src"]
 
 [tool.black]
 line-length = 88
-target-version = ['py38']
-
-[tool.isort]
-profile = "black"
-line_length = 88
+target-version = ["py310"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py38"
-select = ["E", "F", "I"]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "T20", "S"]
 ignore = []
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607"]
+".agent/hooks/**" = ["S603", "S607"]
+
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-v"

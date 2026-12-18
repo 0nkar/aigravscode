@@ -1,0 +1,25 @@
+{
+  "safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ./hooks/guard.py --harness antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "verify-on-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python ./hooks/verify_on_stop.py --harness antigravity",
+        "timeout": 60
+      }
+    ]
+  }
+}

@@ -1,11 +1,9 @@
 # Project Memory
 
-Long-term knowledge and decisions for this project. Update this file when significant architectural decisions are made or constraints are discovered.
+Durable, project-specific architectural decisions and discovered constraints only. Do not store generic coding advice or rules already enforced by `pyproject.toml`, `.agent/hooks.json`, or `.claude/settings.json`.
 
 ## Active Notes
 
-<!-- Add entries here as they come up. Format: date, context, decision/finding. -->
-
----
+<!-- Format: YYYY-MM-DD | Context | Decision / Constraint -->
 
 _No entries yet._
